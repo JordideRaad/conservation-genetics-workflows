@@ -8,10 +8,10 @@ s <- source_script("melting_curve_species_identification.R")
 cfg <- s$config
 cfg$invitro_dir <- example_path("melting_curves", "in_vitro")
 cfg$insilico_fasta <- example_path("melting_curves", "in_silico",
-                                   "haplotypes_fragment_C.fasta")
+                                   "haplotypes_fragment_P1.fasta")
 cfg$umelt_fasta_dir <- example_path("melting_curves", "in_silico")
 cfg$umelt_output_file <- example_path("melting_curves", "umelt",
-                                      "umelt_output_fragment_C.csv")
+                                      "umelt_output_fragment_P1.csv")
 cfg$output_dir <- fresh_output_dir("melt")
 cfg$run_steps <- c("in_vitro", "umelt_prepare", "umelt_results")
 utils::capture.output(res <- suppressMessages(s$main(cfg)))

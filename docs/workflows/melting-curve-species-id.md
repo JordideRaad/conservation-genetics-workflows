@@ -17,8 +17,8 @@ DNA melting curves with those of reference species, without sequencing.
 - Numbers use a decimal comma by default.
 
 ```
-Temperature  SpeciesA_001_C  SpeciesA_001_D  SpeciesA_001_EF  SpeciesA_001_CEF  ...
-70           0,1458          0,1263          0,1644           0,147             ...
+Temperature  SpeciesA_001_P1  SpeciesA_001_P2  SpeciesA_001_P3  SpeciesA_001_P4  ...
+70           0,1458           0,1263           0,1644           0,147             ...
 ```
 
 There is one file per source group: reference species A, reference species B, the unknowns, and
@@ -33,7 +33,7 @@ The example data in [`data/example/melting_curves/`](../../data/example/melting_
 simulated:
 
 - 2 reference species with 6 samples each, plus 2 other species;
-- 4 primer sets (C, D, EF and CEF);
+- 4 primer sets (P1 to P4);
 - 8 unknowns: 3 from species A, 3 from species B, one ambiguous curve that sits between them,
   and one failed run with a flat curve;
 - the uMELT file follows the tool's layout and is labelled as simulated.
@@ -53,7 +53,7 @@ simulated:
 
    LOESS smoothing (span 0.2) is used for display only.
 3. **Estimate Tm**, the temperature at the highest −dF/dT, from the raw curve.
-   - A Tm window can be set per primer set: for primer set D, it excludes a primer-dimer peak
+   - A Tm window can be set per primer set: for primer set P2, it excludes a primer-dimer peak
      near 87 °C.
    - A peak at the edge of the window is flagged.
    - Tm is summarised per source and primer set.
@@ -78,10 +78,10 @@ Mean Tm (°C) of the reference species on the example data:
 
 | Primer set | species_A | species_B | Difference |
 |---|---|---|---|
-| C | 83.2 | 84.4 | 1.2 |
-| D | 80.0 | 79.0 | −1.0 |
-| EF | 84.6 | 83.6 | −1.0 |
-| CEF | 85.4 | 86.4 | 1.0 |
+| P1 | 83.2 | 84.4 | 1.2 |
+| P2 | 80.0 | 79.0 | −1.0 |
+| P3 | 84.6 | 83.6 | −1.0 |
+| P4 | 85.4 | 86.4 | 1.0 |
 
 What the run finds:
 
@@ -93,9 +93,9 @@ What the run finds:
   primer sets.
 - **Failed run:** `Unknown_008` has a peak height of 0.06, against about 1.2 for real curves.
   Its "Tm" is at the low end of the temperature range.
-- **In silico:** DECIPHER predicts species_B's fragment C haplotypes to melt about 1.5 °C
+- **In silico:** DECIPHER predicts species_B's fragment P1 haplotypes to melt about 1.5 °C
   higher than species_A's. That agrees in direction with the measured difference on primer
-  set C ([`../figures/melt_insilico_derivative.png`](../figures/melt_insilico_derivative.png)).
+  set P1 ([`../figures/melt_insilico_derivative.png`](../figures/melt_insilico_derivative.png)).
 
 ## Interpretation and caveats
 

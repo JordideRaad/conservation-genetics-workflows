@@ -1,4 +1,4 @@
-Temperature	species_C_C	species_C_D	species_C_EF	species_C_CEF	species_D_C	species_D_D	species_D_EF	species_D_CEF
+Temperature	species_C_P1	species_C_P2	species_C_P3	species_C_P4	species_D_P1	species_D_P2	species_D_P3	species_D_P4
 70	0,1408	0,1546	0,1509	0,1504	0,1593	0,1453	0,1512	0,1402
 70,1	0,1503	0,1438	0,1555	0,1315	0,1437	0,1301	0,1288	0,1481
 70,2	0,1289	0,1465	0,1304	0,152	0,1269	0,1477	0,1495	0,1523

@@ -10,7 +10,7 @@
 # WHAT IS BUILT IN
 #   In vitro (data/example/melting_curves/in_vitro/)
 #     -dF/dT curves on a 0.1 °C grid (70-95 °C), tab-separated, decimal comma,
-#     one column per <sample>_<primerset> for primer sets C, D, EF and CEF.
+#     one column per <sample>_<primerset> for primer sets P1, P2, P3 and P4.
 #     Each curve is a Gaussian-like melt peak on a sloping background with
 #     noise; Tm varies a little between samples (SD 0.1 °C).
 #       melting_curves_species_A.txt        6 reference samples of species_A
@@ -22,16 +22,16 @@
 #         Unknown_004-006  species_B
 #         Unknown_007      ambiguous (Tm midway between A and B)
 #         Unknown_008      failed run (flat curve, noise only)
-#     Primer set D has a small primer-dimer peak near 87 °C, which is why the
+#     Primer set P2 has a small primer-dimer peak near 87 °C, which is why the
 #     script restricts the D Tm search to < 82 °C (config$tm_windows).
 #     Reference Tm values are in reference_tm.csv; the true identity of each
 #     unknown is in unknown_truth.csv.
 #   In silico (data/example/melting_curves/in_silico/)
-#     haplotypes_fragment_C.fasta: 180 bp random sequences; two haplotypes per
+#     haplotypes_fragment_P1.fasta: 180 bp random sequences; two haplotypes per
 #     species differing by 1 SNP, species differing by 6 SNPs (A/T in
 #     species_A, G/C in species_B, so species_B has the higher predicted Tm).
 #   uMELT (data/example/melting_curves/umelt/)
-#     umelt_output_fragment_C.csv: a file in the layout of uMELT batch output
+#     umelt_output_fragment_P1.csv: a file in the layout of uMELT batch output
 #     (title line, Temperature, per-sequence helicity and -dF/dT columns and a
 #     trailing empty column). The curves are SIMULATED from GC content, not
 #     produced by uMELT; the title line says so.
@@ -44,7 +44,7 @@
 SEED    <- 20261225
 OUT_DIR <- "data/example/melting_curves"
 TEMPS   <- round(seq(70, 95, by = 0.1), 1)
-PRIMERS <- c("C", "D", "EF", "CEF")
+PRIMERS <- c("P1", "P2", "P3", "P4")
 
 set.seed(SEED)
 for (d in c("in_vitro", "in_silico", "umelt")) {
@@ -60,10 +60,10 @@ write_lf <- function(df, path, sep, dec = ".") {
 
 # --- Reference melting temperatures per species x primer set ----------------
 ref_tm <- rbind(
-  species_A = c(C = 83.2, D = 80.1, EF = 84.6, CEF = 85.3),
-  species_B = c(C = 84.4, D = 79.0, EF = 83.5, CEF = 86.4),
-  species_C = c(C = 82.1, D = 81.0, EF = 85.8, CEF = 84.2),
-  species_D = c(C = 85.5, D = 78.2, EF = 82.6, CEF = 87.1)
+  species_A = c(P1 = 83.2, P2 = 80.1, P3 = 84.6, P4 = 85.3),
+  species_B = c(P1 = 84.4, P2 = 79.0, P3 = 83.5, P4 = 86.4),
+  species_C = c(P1 = 82.1, P2 = 81.0, P3 = 85.8, P4 = 84.2),
+  species_D = c(P1 = 85.5, P2 = 78.2, P3 = 82.6, P4 = 87.1)
 )
 
 #' One -dF/dT curve: Gaussian melt peak + sloping background + noise.
@@ -73,7 +73,7 @@ melt_curve <- function(tm, primer, height = stats::runif(1, 1.0, 1.4),
   noise <- stats::rnorm(length(TEMPS), 0, 0.01)
   if (failed) return(round(background * 0.3 + noise, 4))
   peak <- height * exp(-(TEMPS - tm)^2 / (2 * 0.6^2))
-  dimer <- if (primer == "D") 0.35 * exp(-(TEMPS - 87)^2 / (2 * 0.8^2)) else 0
+  dimer <- if (primer == "P2") 0.35 * exp(-(TEMPS - 87)^2 / (2 * 0.8^2)) else 0
   round(peak + dimer + background + noise, 4)
 }
 
@@ -140,7 +140,7 @@ haps <- list(species_A_hap1 = seq_A1, species_A_hap2 = seq_A2,
 fasta <- unlist(lapply(names(haps), function(h) {
   c(paste0(">", h), paste(haps[[h]], collapse = ""))
 }))
-con <- file(file.path(OUT_DIR, "in_silico", "haplotypes_fragment_C.fasta"), "wb")
+con <- file(file.path(OUT_DIR, "in_silico", "haplotypes_fragment_P1.fasta"), "wb")
 writeLines(fasta, con)
 close(con)
 
@@ -157,7 +157,7 @@ for (h in names(haps)) {
   umelt[[paste0(h, ": -dF/dT")]] <- round(deriv / max(deriv), 5)
 }
 umelt[[" "]] <- ""
-con <- file(file.path(OUT_DIR, "umelt", "umelt_output_fragment_C.csv"), "wb")
+con <- file(file.path(OUT_DIR, "umelt", "umelt_output_fragment_P1.csv"), "wb")
 writeLines("SIMULATED uMELT-style output (synthetic example data; not produced by uMELT)",
            con)
 utils::write.table(umelt, con, sep = ",", quote = FALSE, row.names = FALSE)

@@ -32,7 +32,7 @@
 #
 # INPUT (paths in CONFIG)
 #   - Tab-separated melt-curve exports with a "Temperature" column followed by
-#     one column per curve, named <sample>_<primerset> (e.g. SpeciesA_001_CEF),
+#     one column per curve, named <sample>_<primerset> (e.g. SpeciesA_001_P4),
 #     decimal comma by default.
 #   - FASTA file(s) with haplotype sequences.
 #   - uMELT output CSV (optional).
@@ -90,7 +90,7 @@ config <- list(
   reference_sources = c("species_A", "species_B"),
   unknown_source = "unknown",
   sources_to_plot = c("species_A", "species_B", "unknown"),
-  primer_sets = c("C", "D", "EF", "CEF"),
+  primer_sets = c("P1", "P2", "P3", "P4"),
   # Regular expressions matched against column names. Matching samples form the
   # "flagged" set (e.g. failed or atypical runs), e.g.
   #   c("^RefA_008_", "^Unknown_\\.001\\._")
@@ -104,21 +104,21 @@ config <- list(
   # Large spans (R's default 0.75) flatten and widen sharp melt peaks.
   loess_span = 0.2,
   # Optional Tm search windows per primer set (degrees C); others: full range.
-  tm_windows = list(D = c(-Inf, 82)),
+  tm_windows = list(P2 = c(-Inf, 82)),
   source_colours = c(species_A = "#0072B2", species_B = "#D55E00",
                      unknown = "#009E73"),
 
   # --- In silico (DECIPHER::MeltDNA) ----------------------------------------
-  insilico_fasta = "data/example/melting_curves/in_silico/haplotypes_fragment_C.fasta",
-  insilico_title = "Fragment C haplotypes",
+  insilico_fasta = "data/example/melting_curves/in_silico/haplotypes_fragment_P1.fasta",
+  insilico_title = "Fragment P1 haplotypes",
   insilico_subseq = c(1, 151),       # region used for the derivative curve
   insilico_ions = 0.2,               # molar Na+ equivalent
   insilico_position_temps = c(85, 85.1),
 
   # --- uMELT ------------------------------------------------------------------
   umelt_fasta_dir = "data/example/melting_curves/in_silico",
-  umelt_output_file = "data/example/melting_curves/umelt/umelt_output_fragment_C.csv",
-  umelt_title = "Fragment C haplotypes (uMELT prediction)",
+  umelt_output_file = "data/example/melting_curves/umelt/umelt_output_fragment_P1.csv",
+  umelt_title = "Fragment P1 haplotypes (uMELT prediction)",
   umelt_temperature_range = c(70, 95)
 )
 
@@ -144,7 +144,7 @@ read_melt_export <- function(path, decimal_mark) {
 #' Split a column name "<sample>_<primerset>" (optionally with R's ".1"
 #' suffix for duplicated names) into sample ID and primer set.
 parse_curve_column <- function(column) {
-  pattern <- "^(.*)_([A-Za-z]+)(\\.[0-9]+)?$"
+  pattern <- "^(.*)_([A-Za-z][A-Za-z0-9]*)(\\.[0-9]+)?$"
   ok <- grepl(pattern, column)
   data.frame(column = column,
              sample_id = ifelse(ok, sub(pattern, "\\1", column), NA_character_),

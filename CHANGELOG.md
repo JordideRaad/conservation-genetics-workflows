@@ -5,6 +5,13 @@ they are configured, with the reason. Newest first.
 
 ## Unreleased
 
+### Changed
+- `melting_curve_species_identification.R`: primer sets in the defaults and
+  example data are named `P1`-`P4` (generic names). Column names are now
+  parsed so that a primer-set name may contain digits; it must still start
+  with a letter, so a trailing sample number (`Sample_001`) is reported as
+  unparseable, as before. Results on the example data are unchanged.
+
 ### Fixed
 - `snp_conservation_genetics_course.R`, HWE module: **changes results.**
   `snpReady::popgen()` returns `chiSq = 0, pval = 0` for markers that are
