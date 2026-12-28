@@ -1,0 +1,9 @@
+sample_id,true_source
+Unknown_001,species_A
+Unknown_002,species_A
+Unknown_003,species_A
+Unknown_004,species_B
+Unknown_005,species_B
+Unknown_006,species_B
+Unknown_007,ambiguous
+Unknown_008,failed run

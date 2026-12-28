@@ -1,0 +1,30 @@
+ID1,ID2,relationship,expected_kinship,expected_degree
+IND007,IND040,duplicate,0.5,duplicate / MZ twin
+IND001,IND003,parent-offspring,0.25,first degree
+IND001,IND004,parent-offspring,0.25,first degree
+IND001,IND005,parent-offspring,0.25,first degree
+IND002,IND003,parent-offspring,0.25,first degree
+IND002,IND004,parent-offspring,0.25,first degree
+IND002,IND005,parent-offspring,0.25,first degree
+IND003,IND004,full sibs,0.25,first degree
+IND003,IND005,full sibs,0.25,first degree
+IND004,IND005,full sibs,0.25,first degree
+IND003,IND008,parent-offspring,0.25,first degree
+IND004,IND009,parent-offspring,0.25,first degree
+IND006,IND008,parent-offspring,0.25,first degree
+IND007,IND009,parent-offspring,0.25,first degree
+IND015,IND018,parent-offspring,0.25,first degree
+IND015,IND019,parent-offspring,0.25,first degree
+IND016,IND018,parent-offspring,0.25,first degree
+IND017,IND019,parent-offspring,0.25,first degree
+IND018,IND019,half sibs,0.125,second degree
+IND001,IND008,grandparent-grandchild,0.125,second degree
+IND001,IND009,grandparent-grandchild,0.125,second degree
+IND002,IND008,grandparent-grandchild,0.125,second degree
+IND002,IND009,grandparent-grandchild,0.125,second degree
+IND004,IND008,avuncular,0.125,second degree
+IND005,IND008,avuncular,0.125,second degree
+IND003,IND009,avuncular,0.125,second degree
+IND005,IND009,avuncular,0.125,second degree
+IND008,IND009,first cousins,0.0625,third degree
+IND040,IND009,parent-offspring,0.25,first degree

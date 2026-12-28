@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "conservation-genetics-workflows: R workflows for applied conservation genetics"
+abstract: >-
+  R workflows for applied conservation genetics: population structure and
+  kinship from ddRAD SNPs, microsatellite diversity, SNP-based identification
+  and parentage, species identification from DNA melting curves, and quality
+  control of biobank freezer temperature logs. All example data are simulated.
+authors:
+  - family-names: "de Raad"
+    given-names: "Jordi"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/JordideRaad/conservation-genetics-workflows"
+keywords:
+  - conservation genetics
+  - population genetics
+  - kinship
+  - R

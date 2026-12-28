@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Windows matches the development setup (R 4.6.2, binary packages);
+    # every locked package, Bioconductor included, has a Windows binary.
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      RGL_USE_NULL: "TRUE"          # rgl (a snpReady dependency) without a display
+      CGW_FAIL_ON_SKIP: "true"      # a skipped test fails the run
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: renv            # the R version recorded in renv.lock
+
+      - uses: r-lib/actions/setup-renv@v2   # renv::restore() with a cached library
+
+      - name: Run tests
+        run: Rscript tests/run_tests.R

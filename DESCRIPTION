@@ -1,0 +1,31 @@
+Type: Project
+Title: Conservation Genetics Workflows
+Description: R workflows for applied conservation genetics in a zoo setting.
+    Not an R package: this file only declares dependencies for renv
+    (snapshot.type = "explicit"). Keep it in sync with R/install_packages.R.
+Version: 0.0.0.9000
+License: MIT
+Depends: R (>= 4.1)
+Imports:
+    ade4,
+    adegenet,
+    Biostrings,
+    chromoMap,
+    DECIPHER,
+    dplyr,
+    gdsfmt,
+    ggplot2,
+    hierfstat,
+    htmlwidgets,
+    impute,
+    patchwork,
+    pheatmap,
+    pophelper,
+    readr,
+    rgl,
+    scales,
+    SNPRelate,
+    snpReady,
+    testthat,
+    tidyr
+biocViews:
