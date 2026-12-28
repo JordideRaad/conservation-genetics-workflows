@@ -70,6 +70,14 @@ Analyses designed, run and validated by me on real breeding-programme data. Code
 tested and documented with AI assistance (Claude); I reviewed every change. Bug fixes that
 change results are recorded in [`CHANGELOG.md`](CHANGELOG.md).
 
+## Acknowledgements
+
+The SNP workflows build on public tutorials: the
+[SNPRelate vignette](https://www.bioconductor.org/packages/devel/bioc/vignettes/SNPRelate/inst/doc/SNPRelate.html)
+(Zheng et al.) and the [snpReady tutorial](https://italo-granato.github.io/snpReady.pdf)
+(Granato et al.). The analyses rely on the R packages listed in `DESCRIPTION`. Please cite
+those packages if you use the corresponding workflow.
+
 ## Author
 
 Jordi de Raad: [github.com/JordideRaad](https://github.com/JordideRaad)
