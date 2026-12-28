@@ -64,12 +64,6 @@ population, an ambiguous melt curve and so on. The tests check every
 workflow's output against these answer keys. No real genotypes, samples, measurements or
 identifiers are included.
 
-## How this was built
-
-I wrote the original analysis scripts. I then used Claude (AI) to refine and polish them, add
-tests, generate the simulated example data and write the documentation. I reviewed every
-change. Bug fixes that change results are recorded in [`CHANGELOG.md`](CHANGELOG.md).
-
 ## Acknowledgements
 
 The SNP workflows build on public tutorials: the
