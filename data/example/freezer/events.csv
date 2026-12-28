@@ -1,9 +1,0 @@
-event,start,end,detail
-door opening,2026-02-06 10:35:00,2026-02-06 11:05:00,peak about -66 C
-door opening,2026-02-19 14:10:00,2026-02-19 14:40:00,peak about -71 C
-slow warming,2026-02-24 02:00:00,2026-02-25 03:00:00,peak about -64 C; above -70 C for several hours
-logging gap,2026-02-12 01:00:00,2026-02-12 05:00:00,no readings for 4 hours
-duplicated timestamp,2026-02-15 08:20:00,,same timestamp written twice
-malformed row: date format,2026-02-03 12:00:00,,Date written as 2026-02-03
-malformed row: temperature,2026-02-09 06:30:00,,RTD = ERR
-malformed row: temperature,2026-02-27 18:45:00,,RTD = --.-

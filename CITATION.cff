@@ -5,8 +5,8 @@ title: "conservation-genetics-workflows: R workflows for applied conservation ge
 abstract: >-
   R workflows for applied conservation genetics: population structure and
   kinship from ddRAD SNPs, microsatellite diversity, SNP-based identification
-  and parentage, species identification from DNA melting curves, and quality
-  control of biobank freezer temperature logs. All example data are simulated.
+  and parentage, and species identification from DNA melting curves. All
+  example data are simulated.
 authors:
   - family-names: "de Raad"
     given-names: "Jordi"

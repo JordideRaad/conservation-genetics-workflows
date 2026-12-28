@@ -5,6 +5,11 @@ they are configured, with the reason. Newest first.
 
 ## Unreleased
 
+### Removed
+- The freezer temperature-log workflow (script, simulator, example data,
+  tests and docs): it is a laboratory utility, not a conservation-genetics
+  analysis.
+
 ### Changed
 - `melting_curve_species_identification.R`: primer sets in the defaults and
   example data are named `P1`-`P4` (generic names). Column names are now
@@ -53,8 +58,6 @@ they are configured, with the reason. Newest first.
   LOESS-smoothed with `config$loess_span = 0.2` instead of R's default 0.75,
   which flattened and widened sharp melt peaks so that unknowns looked unlike
   their reference. Display only: Tm is still estimated from the raw values.
-- `freezer_temperature_log.R`: `alarm_threshold_c` defaults to -70 (was NA),
-  so the alarm count and line appear in a default run.
 - `melting_curve_species_identification.R`: `flagged_sample_patterns`
   defaults to the failed run in the example data (`^Unknown_008_`).
 - Default input paths now point to the synthetic example data in

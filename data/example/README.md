@@ -15,7 +15,6 @@ known answer.
 |---|---|---|---|---|
 | `ddrad/` | `simulate_ddrad.R` | `ddrad_pca_kinship_structure.R` | 40 samples in 3 pools (Fst 0.05), 3,008 SNPs with LD blocks; duplicate, parent–offspring, full- and half-sib, grandparent, avuncular and cousin pairs; metadata/VCF mismatches | `truth_relationships.csv` |
 | `microsatellites/` | `simulate_microsatellites.R` | `microsatellite_summary_statistics.R` | 3 × 20 individuals, 10 loci; pop_2 inbred (Fis 0.25), pop_3 differentiated; ~6% missing (`NA`, `0/0`); leading-zero alleles | `simulation_parameters.csv` |
-| `freezer/` | `simulate_freezer_log.R` | `freezer_temperature_log.R` | 30 days at 5-min intervals around −80 °C; two door openings, slow warming above −70 °C, 4-h gap, duplicate timestamp, three malformed rows | `events.csv` |
 | `melting_curves/` | `simulate_melting_curves.R` | `melting_curve_species_identification.R` | 2 reference species, 2 other species, 8 unknowns (incl. one ambiguous, one failed run), primer sets P1–P4; haplotype FASTA; uMELT-layout file (simulated, not real uMELT output) | `reference_tm.csv`, `unknown_truth.csv` |
 | `snp_course/` | `simulate_snp_course.R` | `snp_conservation_genetics_course.R` | captive population with full sibs and QC cases; identification (Unknown = REF017); parentage (3 offspring, known parents); 4 populations with increasing drift; 3 sub-populations for HWE/Wahlund; STRUCTURE-format microsatellites | `truth.csv` |
 
