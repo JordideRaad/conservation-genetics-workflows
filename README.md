@@ -66,9 +66,9 @@ identifiers are included.
 
 ## How this was built
 
-Analyses designed, run and validated by me on real breeding-programme data. Code refactored,
-tested and documented with AI assistance (Claude); I reviewed every change. Bug fixes that
-change results are recorded in [`CHANGELOG.md`](CHANGELOG.md).
+I wrote the original analysis scripts. I then used Claude (AI) to refine and polish them, add
+tests, generate the simulated example data and write the documentation. I reviewed every
+change. Bug fixes that change results are recorded in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Acknowledgements
 
